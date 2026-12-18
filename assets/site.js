@@ -1788,7 +1788,7 @@
           }
 
           if (telEl) {
-            telEl.textContent = 'Synthetic ray-cast scene · non-measured';
+            telEl.textContent = 'Ray-cast LiDAR scene';
           }
         }
       }

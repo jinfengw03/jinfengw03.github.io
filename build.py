@@ -454,8 +454,7 @@ def lidar_sketch():
     <canvas class="hero-canvas" data-hero-canvas aria-label="Illustrative 3D LiDAR point cloud and ray-cast occlusion simulation"></canvas>
   </div>
   <div class="vp-telemetry">
-    <span data-vp-telemetry>Synthetic ray-cast scene · non-measured</span>
-    <span class="vp-telemetry-tag">ILLUSTRATIVE</span>
+    <span data-vp-telemetry>Ray-cast LiDAR scene</span>
   </div>
 </section>'''
 
@@ -609,7 +608,7 @@ papers_band = f'''
 log_items = [
     ('Sep 2026', 'Joined Aimoga Robotics as a Robotics Algorithm Engineer, working on VLA post-training and real-robot evaluation.'),
     ('2026', 'Co-authored papers at CoRL and IROS.'),
-    ('2025', 'Research Assistant at UC Riverside, working on quadruped perception, bimanual teleoperation, and aerial–ground cooperative perception.'),
+    ('2025', 'Research Assistant at UC Riverside, contributing to quadruped human following, safe bimanual teleoperation, and aerial–ground cooperative perception.'),
     ('2023–2025', "Developed perception, motion-planning, and CAN-control software for Jilin University's RoboMaster engineering robot."),
 ]
 log_rows = ''.join(f'<div class="log-row"><span class="log-date">{e(d)}</span><p>{e(txt)}</p></div>' for d, txt in log_items)
@@ -813,7 +812,7 @@ about_body = page_header('Profile', 'About') + f'''
       <h2>Technical background</h2>
       <dl class="skill-list">
         <div><dt>Programming</dt><dd>Python, C++, C</dd></div>
-        <div><dt>Robotics &amp; Simulation</dt><dd>ROS, ROS 2, MoveIt 2, RViz, MuJoCo, CARLA, AirSim</dd></div>
+        <div><dt>Robotics &amp; Simulation</dt><dd>ROS 1 (Noetic), ROS 2, MoveIt 2, RViz, MuJoCo, CARLA, AirSim</dd></div>
         <div><dt>Robot Learning</dt><dd>PyTorch, JAX, reinforcement learning, VLA post-training</dd></div>
         <div><dt>Systems &amp; Sensing</dt><dd>LiDAR, RGB-D cameras, CAN bus, Linux, MCAP, Open3D</dd></div>
       </dl>
