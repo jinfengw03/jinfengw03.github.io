@@ -464,7 +464,14 @@ def lidar_sketch():
 route = 'home'
 avatar_path = DATA.get('portrait_avatar', '')
 avatar_html = (
-    f'<div class="hero-avatar">{img(route, avatar_path, DATA.get("portrait_alt", NAME), loading="eager")}</div>'
+    a(
+        route,
+        'about',
+        img(route, avatar_path, DATA.get('portrait_alt', NAME), loading='eager'),
+        'hero-avatar',
+        raw=True,
+        more='aria-label="About Jinfeng Wang" title="About"',
+    )
     if available_file(avatar_path) else ''
 )
 hero_head = (
@@ -785,7 +792,7 @@ profile_aside = (
 email_html = f'<a href="mailto:{e(DATA["email"])}">{e(DATA["email"])}</a><br>' if DATA.get('email') else ''
 links_title = 'Contact' if DATA.get('email') else 'Links'
 about_body = page_header('Profile', 'About') + f'''
-<div class="detail-layout" style="margin-top:34px">
+<div class="about-layout">
   <div class="article-body">
     <p>My background spans robotics systems engineering and learning-based manipulation. I studied Computer Science and Technology at Jilin University, where two years with the RoboMaster team grounded my work in perception, MoveIt 2 planning, CAN hardware interfaces, and system integration.</p>
     <p>In 2025, I worked as a research assistant at UC Riverside on quadruped human following, safe VR bimanual teleoperation, and aerial–ground cooperative perception. Since September 2026, I have worked at Aimoga Robotics on teleoperation data workflows, VLA post-training, and real-robot evaluation—work that shapes my current focus on dynamic manipulation and reliable execution under delay and contact uncertainty.</p>

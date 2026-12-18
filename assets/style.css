@@ -439,6 +439,7 @@ main[tabindex="-1"]:focus {
 }
 
 .hero-avatar {
+  display: block;
   width: 68px;
   height: 68px;
   flex: none;
@@ -447,11 +448,18 @@ main[tabindex="-1"]:focus {
   background: var(--surface);
   border: 1.5px solid var(--rule-strong);
   overflow: hidden;
-  transition: border-color 180ms var(--ease-sharp);
+  transition: border-color 180ms var(--ease-sharp), transform 180ms var(--ease-sharp);
 }
 
 .hero-avatar:hover {
   border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.hero-avatar:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
 }
 
 .hero-avatar img {
@@ -1918,6 +1926,14 @@ button:hover .arrow {
   align-items: start;
 }
 
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 56px;
+  align-items: start;
+  margin-top: 34px;
+}
+
 .article-body {
   min-width: 0;
   max-width: 68ch;
@@ -2080,6 +2096,7 @@ button:hover .arrow {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center;
 }
 
 .experience-list {
@@ -2149,8 +2166,12 @@ button:hover .arrow {
   color: var(--ink-2);
 }
 
+.about-sidebar {
+  padding-left: 28px;
+}
+
 .about-sidebar .portrait-frame {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .about-sidebar .aside-block {
@@ -2494,6 +2515,16 @@ button:hover .arrow {
   }
 }
 
+@media (max-width: 1120px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 40px;
+  }
+  .about-sidebar {
+    padding-left: 22px;
+  }
+}
+
 @media (max-width: 1060px) {
   .specimen-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2520,7 +2551,8 @@ button:hover .arrow {
   .specimen-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .detail-layout {
+  .detail-layout,
+  .about-layout {
     grid-template-columns: 1fr;
     gap: 32px;
   }
@@ -2529,6 +2561,12 @@ button:hover .arrow {
     border-left: 0;
     border-top: 1px solid var(--rule);
     padding: 22px 0 0;
+  }
+  .about-sidebar {
+    padding-left: 0;
+  }
+  .about-sidebar .portrait-frame {
+    max-width: 360px;
   }
   .detail-meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2645,6 +2683,9 @@ button:hover .arrow {
   .next-prev a:last-child {
     text-align: left;
   }
+  .about-sidebar .portrait-frame {
+    max-width: 100%;
+  }
   .search-field {
     width: 100%;
   }
@@ -2726,7 +2767,8 @@ button:hover .arrow {
     gap: 28px;
     padding: 20px 0;
   }
-  .detail-layout {
+  .detail-layout,
+  .about-layout {
     grid-template-columns: 1fr;
   }
   .article-aside {
