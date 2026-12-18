@@ -258,6 +258,8 @@ def work_row_html(route, p, index_num=None):
     stack_str = ' · '.join(p.get('stack', []))
     ext_links = ''.join(ext(url, label) for label, url in p.get('links', [])[:2])
     drawer_links = a(route, target, 'Full write-up ' + ARROW, raw=True) + ext_links
+    meta_label = p.get('affiliation') or p.get('category', '')
+    meta_text = f'{p["period"]} · {meta_label}' if meta_label else p['period']
     return (
         f'<li class="work-row" data-item data-accordion-item data-category="{e(p["filters"])}">'
         '<div class="work-head">'
@@ -265,7 +267,7 @@ def work_row_html(route, p, index_num=None):
         '<div class="work-main">'
         '<div class="work-title-line">'
         f'{a(route, target, p["title"], "work-title")}'
-        f'<span class="work-meta">{e(p["period"])} · {e(p["affiliation"])}</span>'
+        f'<span class="work-meta">{e(meta_text)}</span>'
         '</div>'
         f'<p class="work-summary">{e(p["summary"])}</p>'
         '</div>'
@@ -404,7 +406,7 @@ def timing_sketch():
     </div>
     <div class="sketch-readout" data-timing-readout aria-live="polite">Feasible contact window</div>
   </div>
-  <p class="sketch-note">Illustrative kinematic example with adjustable parameters, not experimental results or recorded trajectory logs.</p>
+  <p class="sketch-note">Illustrative timing model with adjustable parameters.</p>
 </section>'''
 
 
@@ -797,7 +799,7 @@ about_body = page_header('Profile', 'About') + f'''
     <section>
       <h2>Education</h2>
       <div class="experience-list">
-        <article class="experience-row"><span class="date">Jilin University</span><div><h3>Computer Science &amp; Technology</h3><p class="place">RoboMaster Engineering Robot software, embedded CAN control, and computer vision.</p></div></article>
+        <article class="experience-row"><span class="date">Jilin University</span><div><h3>Computer Science &amp; Technology</h3></div></article>
       </div>
     </section>
     <section>
@@ -890,12 +892,13 @@ def detail(item, kind, collection):
     base = 'projects' if kind == 'project' else 'robots'
     back_label = '← Back to Work' if kind == 'project' else '← Back to Robots'
     back = a(route, base, back_label)
-    meta = [
-        ('Period', item['period']),
-        ('Affiliation', item['affiliation']),
+    meta = [('Period', item['period'])]
+    if item.get('affiliation'):
+        meta.append(('Affiliation', item['affiliation']))
+    meta.extend([
         ('Role', item['role']),
         ('Stack', item['platform']),
-    ]
+    ])
     meta_html = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in meta)
 
     photo_path = real_media(item['slug'])

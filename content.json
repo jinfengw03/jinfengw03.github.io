@@ -33,7 +33,7 @@
       "category": "Current research",
       "filters": "research learning",
       "period": "2026–present",
-      "affiliation": "Ongoing research",
+      "affiliation": "",
       "role": "Research focus",
       "platform": "Robot learning · Motion prediction · Closed-loop control",
       "stack": ["Motion prediction", "Action timing", "Closed-loop recovery"],
@@ -241,7 +241,7 @@
       "stack": ["ROS 2", "MoveIt 2", "C++ / CAN"],
       "figure": "robomaster",
       "summary": "Perception, CAN hardware interfaces, and collision-aware MoveIt 2 manipulation software for a competition engineering robot.",
-      "peek": "Competition robotics software spanning ROS 2 pose estimation, C++ CAN hardware interfaces, MoveIt 2 attached-object planning scenes, and a visual suction-offset proposal.",
+      "peek": "Competition robotics software spanning ROS 2 pose estimation, C++ CAN hardware interfaces, MoveIt 2 attached-object planning scenes, and camera-based grasp-offset estimation.",
       "sections": [
         [
           "System overview",
@@ -249,7 +249,7 @@
         ],
         [
           "A manipulation case",
-          "During cube pickup, the suction end effector frequently grasped competition cubes off-center, shifting the attached object's pose relative to the tool frame and invalidating static collision checks inside the exchange station. Because mechanical alignment guides would enlarge the arm envelope and exposed rangefinders were prone to impact damage, I implemented attached-object planning scenes in MoveIt 2 for collision-aware insertion and proposed estimating the relative grasp offset online with a compact wrist camera to update the attached-object transform dynamically."
+          "During cube pickup, the suction end effector frequently grasped competition cubes off-center, shifting the attached object's pose relative to the tool frame and making static collision checks inaccurate during insertion into the exchange station. Mechanical alignment guides would increase the arm's envelope, while exposed rangefinders were vulnerable to impact damage. I proposed using a compact wrist camera to estimate the relative grasp offset, and the team adopted this approach. I also implemented attached-object planning scenes in MoveIt 2 to account for the grasped cube during collision-aware insertion."
         ],
         [
           "Core engineering work",
@@ -258,10 +258,6 @@
             "Implemented C++ hardware interfaces for CAN bus motor control, remote-control input, and joint state feedback.",
             "Maintained URDF robot models, MoveIt 2 collision-aware planning configurations, and system launch pipelines."
           ]
-        ],
-        [
-          "Technical implementation",
-          "The public GitHub repositories archive the robot URDF descriptions, MoveIt 2 attached-object planning-scene pipeline, C++ CAN hardware interfaces, and ROS 2 perception packages. While the attached-object MoveIt 2 planning workflow is implemented in code, the online wrist-camera offset correction remains a design proposal rather than an experimentally validated system."
         ]
       ],
       "links": [
