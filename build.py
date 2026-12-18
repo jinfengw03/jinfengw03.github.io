@@ -404,7 +404,7 @@ def timing_sketch():
     </div>
     <div class="sketch-readout" data-timing-readout aria-live="polite">Feasible contact window</div>
   </div>
-  <p class="sketch-note">Illustrative timing geometry, not recorded trajectory logs.</p>
+  <p class="sketch-note">Illustrative kinematic example with adjustable parameters, not experimental results or recorded trajectory logs.</p>
 </section>'''
 
 
@@ -437,7 +437,7 @@ def sync_sketch():
     </div>
     <div class="sketch-readout" data-sync-readout aria-live="polite">Matched frames</div>
   </div>
-  <p class="sketch-note">Schematic sensor streams showing the precision-vs-drop trade-off when pairing asynchronous clocks.</p>
+  <p class="sketch-note">Illustrative schematic with synthetic timestamps showing the precision-vs-drop trade-off when pairing asynchronous streams.</p>
 </section>'''
 
 
@@ -445,15 +445,15 @@ def lidar_sketch():
     return '''
 <section class="hero-viewport detail-viewport" data-hero-viewport data-vp-default="lidar">
   <div class="vp-bar">
-    <span class="vp-sys" data-vp-sys>SYS // LIDAR-3D</span>
-    <span class="vp-badge">NON-REPETITIVE · 3.4K PTS</span>
+    <span class="vp-sys" data-vp-sys>SIM // 3D LIDAR</span>
+    <span class="vp-badge">INTERACTIVE SIMULATION</span>
   </div>
   <div class="vp-stage">
-    <canvas class="hero-canvas" data-hero-canvas aria-label="3D non-repetitive LiDAR point cloud simulation"></canvas>
+    <canvas class="hero-canvas" data-hero-canvas aria-label="Illustrative 3D LiDAR point cloud and ray-cast occlusion simulation"></canvas>
   </div>
   <div class="vp-telemetry">
-    <span data-vp-telemetry>PTS 3200 · MIN 0.42 m · ORB 39°/26°</span>
-    <span class="vp-telemetry-tag">REALTIME 3D</span>
+    <span data-vp-telemetry>Synthetic ray-cast scene · non-measured</span>
+    <span class="vp-telemetry-tag">ILLUSTRATIVE</span>
   </div>
 </section>'''
 
@@ -474,10 +474,10 @@ hero_band = f'''
   <div class="hero-copy">
     <div>
       {hero_head}
-      <p class="hero-sub">Learning-based manipulation, perception, and physical robot systems.</p>
+      <p class="hero-sub">Robot learning, manipulation, and physical interaction.</p>
       <div class="hero-prose">
-        <p>I build and debug software that meets physical hardware—from perception and motion planning to vision-language-action policy post-training. Lately I focus on why learned policies fail on real tables: timing drift, contact uncertainty, and unmodeled delays.</p>
-        <p>I studied computer science at Jilin University (where two years of RoboMaster got me hooked on real hardware), worked on mobile robots and cooperative perception at UC Riverside, and now work on robot learning at Aimoga Robotics.</p>
+        <p>I work on robot learning and physical robot systems, spanning perception, motion planning, vision-language-action (VLA) policy training, and real-robot evaluation. My current research focus is dynamic manipulation: how robots can predict object motion, time actions, and recover when physical execution deviates from a plan.</p>
+        <p>I studied Computer Science and Technology at Jilin University, where two years with the RoboMaster team gave me hands-on experience across perception, control, and hardware integration. At UC Riverside, I worked on mobile-robot perception and aerial–ground cooperative perception. I now work at Aimoga Robotics on VLA training and real-robot deployment.</p>
       </div>
       <div class="inline-links">
         {a(route, 'projects', 'Work ' + ARROW, raw=True)}
@@ -494,15 +494,15 @@ hero_band = f'''
   </div>
   <div class="hero-viewport" data-hero-viewport data-vp-default="ik">
     <div class="vp-bar">
-      <span class="vp-sys" data-vp-sys>SYS // 6-DOF PNP</span>
-      <span class="vp-badge">6-DOF · KINEMATICS</span>
+      <span class="vp-sys" data-vp-sys>SIM // 6-DOF PNP</span>
+      <span class="vp-badge">INTERACTIVE SIMULATION</span>
     </div>
     <div class="vp-stage">
-      <canvas class="hero-canvas" data-hero-canvas aria-label="6-DOF inverse kinematics pick-and-place simulation"></canvas>
+      <canvas class="hero-canvas" data-hero-canvas aria-label="Illustrative 6-DOF inverse kinematics pick-and-place simulation"></canvas>
     </div>
     <div class="vp-telemetry">
-      <span data-vp-telemetry>J0:+32° J1:+44° J2:-78° J3:-56° · OPEN · PNP 00</span>
-      <span class="vp-telemetry-tag">REALTIME 3D</span>
+      <span data-vp-telemetry>IK J0:+32° J1:+44° J2:-78° J3:-56° · OPEN · 00</span>
+      <span class="vp-telemetry-tag">SIMULATION</span>
     </div>
   </div>
 </section>'''
@@ -510,24 +510,24 @@ hero_band = f'''
 threads = [
     (
         '01',
-        'Manipulation in dynamic scenes',
-        'Action timing, moving-object grasping, and closed-loop recovery.',
-        'When a target moves, an action generated 120 ms ago can arrive after its contact window closes. I am looking at how short-horizon motion prediction and reactive replanning keep manipulation feasible.',
-        [a(route, 'project/dynamic-manipulation', 'Dynamic manipulation ' + ARROW, raw=True), a(route, 'research', 'Read research notes')],
+        'Dynamic manipulation',
+        'Moving-object grasping · Action timing · Closed-loop recovery.',
+        'Manipulating a moving object requires the robot to predict its future state and account for the delay between observation, action generation, and contact. I am interested in coupling short-horizon motion prediction with action timing, feedback, and recovery when execution deviates from the plan.',
+        [a(route, 'project/dynamic-manipulation', 'Dynamic manipulation ' + ARROW, raw=True), a(route, 'research', 'Research overview')],
     ),
     (
         '02',
-        'Learning from physical deployment',
-        'VLA post-training, teleoperation data loops, and hardware failure triage.',
-        'Offline metrics rarely reveal how a policy behaves under physical contact or changing friction. My industry work connects teleoperation data curation, policy post-training, and real-robot debugging.',
+        'Robot learning in physical environments',
+        'VLA post-training · Teleoperation data · Real-robot evaluation.',
+        'My current work spans teleoperation data collection, VLA policy post-training, and physical evaluation. It motivates questions about how demonstration quality, contact dynamics, latency, and embodiment constraints affect the reliability of learned policies.',
         [a(route, 'project/vla', 'VLA training &amp; deployment ' + ARROW, raw=True)],
     ),
     (
         '03',
-        'Perception &amp; safety under partial observability',
-        'Human-following quadrupeds, crowd constraints, and aerial-ground visibility.',
-        'Latency and occlusion reshape what actions remain safe. Earlier research explored multi-constraint RL for crowd navigation and selective feature sharing between UAVs and ground vehicles.',
-        [a(route, 'project/human-following', 'Quadruped following'), a(route, 'project/skybridge', 'SkyBridge'), a(route, 'publications', 'IROS &amp; CoRL papers')],
+        'Perception and decision-making under uncertainty',
+        'Partial observability · Asynchronous sensing · Safe navigation.',
+        'My earlier work examined how incomplete observations and sensing delays affect robot behavior, through human-following quadrupeds, constraint-aware navigation in pedestrian crowds, and aerial–ground cooperative perception.',
+        [a(route, 'project/human-following', 'Quadruped human following'), a(route, 'project/skybridge', 'SkyBridge'), a(route, 'publications', 'IROS & CoRL papers')],
     ),
 ]
 threads_html = ''.join(
@@ -549,8 +549,8 @@ research_band = f'''
 <section class="band">
   <div class="rail-label">
     <span class="section-code">01 / Research</span>
-    <h2 class="rail-heading">What I think about</h2>
-    {a(route, 'research', 'Full notes ' + ARROW, 'rail-link', raw=True)}
+    <h2 class="rail-heading">Research interests</h2>
+    {a(route, 'research', 'Research overview ' + ARROW, 'rail-link', raw=True)}
   </div>
   <div class="rail-content">
     <div class="thread-list">{threads_html}</div>
@@ -598,10 +598,10 @@ papers_band = f'''
 </section>'''
 
 log_items = [
-    ('Sep 2026', 'Joined Aimoga Robotics as a Robotics Algorithm Engineer working on VLA post-training and physical deployment.'),
+    ('Sep 2026', 'Joined Aimoga Robotics as a Robotics Algorithm Engineer focusing on VLA post-training and real-robot evaluation.'),
     ('2026', 'Co-authored CoRL 2026 (CoopUQ) and IROS 2026 (Navigating the Proximity-Safety Balance).'),
-    ('2025', 'Research Assistant at UC Riverside working on Unitree B2 human following and aerial-ground cooperative perception.'),
-    ('2023–2025', 'RoboMaster robotics software, MoveIt 2 planning scenes, and CAN control at Jilin University.'),
+    ('2025', 'Research Assistant at UC Riverside on Unitree B2 human following, TIAGo++ safe bimanual teleoperation, and aerial–ground cooperative perception.'),
+    ('2023–2025', 'Developed perception, MoveIt 2 planning, and CAN control software for the Jilin University RoboMaster team.'),
 ]
 log_rows = ''.join(f'<div class="log-row"><span class="log-date">{e(d)}</span><p>{e(txt)}</p></div>' for d, txt in log_items)
 log_band = f'''
@@ -618,7 +618,7 @@ log_band = f'''
 page(
     route,
     'Home',
-    'Jinfeng Wang — robotics engineer working on robot learning, manipulation, and real-robot systems.',
+    'Jinfeng Wang — reliable robot learning for physical interaction, dynamic manipulation, and physical robot systems.',
     hero_band + research_band + work_band + robots_band + papers_band + log_band,
     cls='home-main',
 )
@@ -626,29 +626,28 @@ page(
 # 2. RESEARCH PAGE
 route = 'research'
 research_body = page_header(
-    'Research notes',
+    'Research overview',
     'Research',
-    'How perception, learned policies, and timing constraints come together when a robot touches the physical world.',
+    'My interests center on reliable robot learning for physical interaction. I am particularly interested in how perception, prediction, and feedback can be coordinated when observations are delayed or incomplete, objects are moving, and physical execution departs from a planned trajectory.',
 ) + f'''
 <div class="detail-layout" style="margin-top:34px">
   <div class="article-body">
     <section id="manipulation">
-      <h2>Manipulation in dynamic scenes</h2>
-      <p>A robot working with moving objects has to decide both what grasp to attempt and when to commit. Under sensing and actuator delays, an action that is feasible at inference time can miss by the time the arm reaches the workspace.</p>
-      <p>I am interested in coupling short-horizon object motion prediction with closed-loop replanning and recovery when contact goes wrong.</p>
+      <h2>Dynamic manipulation and action timing</h2>
+      <p>A robot grasping a moving object must account for the object's future state at the time of contact, not only its observed pose. Sensing, inference, and control delays can shift the contact state and narrow the feasible grasp window. I am interested in combining short-horizon motion prediction with closed-loop replanning and recovery.</p>
       {timing_sketch()}
-      <div class="inline-links">{a(route, 'project/dynamic-manipulation', 'Dynamic manipulation notes ' + ARROW, raw=True)}</div>
+      <div class="inline-links">{a(route, 'project/dynamic-manipulation', 'Dynamic manipulation ' + ARROW, raw=True)}</div>
     </section>
     <section id="learning">
-      <h2>Learning from physical deployment</h2>
-      <p>Offline demonstration loss only tells half the story. My industry work spans teleoperation data collection, post-training vision-language-action policies, and diagnosing physical failures—where slight contact shifts or latency drift break policies that look clean in replay.</p>
+      <h2>Robot learning on physical systems</h2>
+      <p>At Aimoga Robotics, my work spans teleoperation data collection, VLA policy post-training, and real-robot evaluation. This experience has focused my interest on the gap between offline policy performance and physical execution, particularly under contact uncertainty, timing variation, and embodiment constraints.</p>
       <div class="inline-links">{a(route, 'project/vla', 'VLA training &amp; deployment ' + ARROW, raw=True)}</div>
     </section>
     <section id="perception">
-      <h2>Perception under latency &amp; occlusion</h2>
-      <p>Partial observability and asynchronous sensors change which trajectories stay safe. My earlier work explored these constraints through onboard human following on a Unitree B2, multi-constraint RL for crowd navigation, and aerial-ground cooperative perception.</p>
+      <h2>Perception and decision-making under partial observability</h2>
+      <p>My earlier research addressed related challenges in mobile robotics: integrating LiDAR and RGB-D human tracking on a Unitree B2, studying constraint-aware human following in pedestrian crowds, and building an aerial–ground cooperative perception pipeline. Across these projects, the central concern was how incomplete or delayed observations affect downstream decisions.</p>
       <div class="inline-links">
-        {a(route, 'project/human-following', 'Quadruped following')}
+        {a(route, 'project/human-following', 'Quadruped human following')}
         {a(route, 'project/skybridge', 'SkyBridge')}
         {a(route, 'publications', 'Related papers')}
       </div>
@@ -659,7 +658,7 @@ research_body = page_header(
       <h3 class="aside-title">On this page</h3>
       <ul class="aside-list" data-toc-list>
         <li><a href="#manipulation">Dynamic manipulation</a></li>
-        <li><a href="#learning">Physical deployment</a></li>
+        <li><a href="#learning">Robot learning</a></li>
         <li><a href="#perception">Perception &amp; safety</a></li>
       </ul>
     </div>
@@ -669,7 +668,7 @@ research_body = page_header(
     </div>
   </aside>
 </div>'''
-page(route, 'Research', 'Research interests in dynamic manipulation, robot learning, and perception.', research_body)
+page(route, 'Research', 'Reliable robot learning for physical interaction, dynamic manipulation, and perception under uncertainty.', research_body)
 
 # 3. WORK / PROJECTS INDEX
 route = 'projects'
@@ -775,32 +774,39 @@ extra_photos = ''.join(
     for x in DATA.get('about_photos', [])
     if available_file(x.get('path'))
 )
-cv_link = (
-    f'<a href="{e(asset(route, DATA["cv"]))}" data-download-asset="{e(DATA["cv"])}" download>Download CV (PDF)</a>'
-    if available_file(DATA.get('cv'))
-    else '<a href="#" onclick="window.print();return false">Print / Save as PDF</a>'
+has_real_cv = available_file(DATA.get('cv'))
+profile_aside = (
+    f'<div class="aside-block"><h3 class="aside-title">CV</h3><p><a href="{e(asset(route, DATA["cv"]))}" data-download-asset="{e(DATA["cv"])}" download>Download CV (PDF)</a></p></div>'
+    if has_real_cv
+    else '<div class="aside-block"><h3 class="aside-title">Profile</h3><p><a href="#" onclick="window.print();return false">Print profile</a></p></div>'
 )
 email_html = f'<a href="mailto:{e(DATA["email"])}">{e(DATA["email"])}</a><br>' if DATA.get('email') else ''
+links_title = 'Contact' if DATA.get('email') else 'Links'
 about_body = page_header('Profile', 'About') + f'''
 <div class="detail-layout" style="margin-top:34px">
   <div class="article-body">
-    <p>I studied Computer Science and Technology at Jilin University. My path into robotics started in RoboMaster, where two years of building competition robots showed me that perception, control, and mechanical clearance all fail or succeed together.</p>
-    <p>In 2025, I worked as a research assistant at UC Riverside on quadruped human following and aerial-ground cooperative perception. Since September 2026, I have been a robotics algorithm engineer at Aimoga Robotics, working across robot data workflows, VLA post-training, and real-robot evaluation. Right now I am focused on dynamic manipulation and how robots recover when physical execution drifts from a plan.</p>
+    <p>My background spans robotics systems engineering and learning-based manipulation. I studied Computer Science and Technology at Jilin University, where two years with the RoboMaster team grounded my work in perception, MoveIt 2 planning, CAN hardware interfaces, and system integration.</p>
+    <p>In 2025, I worked as a research assistant at UC Riverside on quadruped human following, safe VR bimanual teleoperation, and aerial–ground cooperative perception. Since September 2026, I have worked at Aimoga Robotics on teleoperation data workflows, VLA post-training, and real-robot evaluation—work that shapes my current focus on dynamic manipulation and reliable execution under delay and contact uncertainty.</p>
     <section style="margin-top:34px">
       <h2>Experience</h2>
       <div class="experience-list">
-        <article class="experience-row"><span class="date">2026–present</span><div><h3>Robotics Algorithm Engineer</h3><p class="place">Aimoga Robotics</p><p>VLA policy post-training, teleoperation data workflows, and real-robot evaluation.</p></div></article>
-        <article class="experience-row"><span class="date">2025</span><div><h3>Research Assistant</h3><p class="place">University of California, Riverside</p><p>Human-following quadruped integration and UAV–vehicle cooperative perception.</p></div></article>
-        <article class="experience-row"><span class="date">Undergraduate</span><div><h3>Computer Science &amp; Technology</h3><p class="place">Jilin University</p><p>RoboMaster engineering robot software, embedded CAN interfaces, and computer vision.</p></div></article>
+        <article class="experience-row"><span class="date">2026–present</span><div><h3>Robotics Algorithm Engineer</h3><p class="place">Aimoga Robotics</p><p>Teleoperation data workflows, VLA policy post-training, and real-robot evaluation.</p></div></article>
+        <article class="experience-row"><span class="date">2025</span><div><h3>Research Assistant</h3><p class="place">University of California, Riverside</p><p>Quadruped human following, safe bimanual VR teleoperation on TIAGo++, and aerial–ground cooperative perception.</p></div></article>
+      </div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="experience-list">
+        <article class="experience-row"><span class="date">Jilin University</span><div><h3>Computer Science &amp; Technology</h3><p class="place">RoboMaster Engineering Robot software, embedded CAN control, and computer vision.</p></div></article>
       </div>
     </section>
     <section>
       <h2>Technical background</h2>
       <dl class="skill-list">
-        <div><dt>Languages</dt><dd>Python, C++, C, C#, JavaScript</dd></div>
-        <div><dt>Robotics</dt><dd>ROS 2, MoveIt 2, MuJoCo, CARLA, AirSim, RViz</dd></div>
-        <div><dt>Learning</dt><dd>PyTorch, reinforcement learning, VLA post-training</dd></div>
-        <div><dt>Hardware</dt><dd>LiDAR, RGB-D, motion planning, CAN bus, Linux</dd></div>
+        <div><dt>Programming</dt><dd>Python, C++, C</dd></div>
+        <div><dt>Robotics &amp; Simulation</dt><dd>ROS, ROS 2, MoveIt 2, RViz, MuJoCo, CARLA, AirSim</dd></div>
+        <div><dt>Robot Learning</dt><dd>PyTorch, JAX, reinforcement learning, VLA post-training</dd></div>
+        <div><dt>Systems &amp; Sensing</dt><dd>LiDAR, RGB-D cameras, CAN bus, Linux, MCAP, Open3D</dd></div>
       </dl>
     </section>
     <section>
@@ -814,13 +820,12 @@ about_body = page_header('Profile', 'About') + f'''
   </div>
   <aside class="article-aside about-sidebar">
     {about_photo}
-    <div class="aside-block"><h3 class="aside-title">Contact</h3><p>{email_html}{ext(GITHUB, 'GitHub ↗')}</p></div>
-    <div class="aside-block"><h3 class="aside-title">Education</h3><p>Jilin University<br>Computer Science &amp; Technology</p></div>
-    <div class="aside-block"><h3 class="aside-title">CV</h3><p>{cv_link}</p></div>
+    <div class="aside-block"><h3 class="aside-title">{links_title}</h3><p>{email_html}{ext(GITHUB, 'GitHub ↗')}</p></div>
+    {profile_aside}
     <div class="aside-block"><h3 class="aside-title">Jump to</h3><ul class="aside-list"><li>{a(route, 'projects', 'Work')}</li><li>{a(route, 'robots', 'Robots')}</li><li>{a(route, 'publications', 'Papers')}</li></ul></div>
   </aside>
 </div>'''
-page(route, 'About', 'Background, experience, technical stack, and contact.', about_body)
+page(route, 'About', 'Background, experience, education, technical stack, and links.', about_body)
 
 # 7. PROJECT & ROBOT DETAIL PAGES
 def interactive_block(item):

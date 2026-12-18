@@ -33,37 +33,31 @@
       "category": "Current research",
       "filters": "research learning",
       "period": "2026–present",
-      "affiliation": "Industry research",
-      "role": "Research exploration",
-      "platform": "Robot learning · Dynamic grasping",
-      "stack": ["Robot learning", "Timing", "Closed-loop control"],
+      "affiliation": "Ongoing research",
+      "role": "Research focus",
+      "platform": "Robot learning · Motion prediction · Closed-loop control",
+      "stack": ["Motion prediction", "Action timing", "Closed-loop recovery"],
       "figure": "dynamic",
       "interactive": "timing",
-      "summary": "Studying how motion prediction and execution timing decide whether a moving-object grasp lands or misses.",
-      "peek": "A grasp that is feasible when a policy outputs it can expire before the arm arrives. Exploring motion-aware timing, closed-loop replanning, and recovery.",
+      "summary": "Studying motion prediction, action timing, and closed-loop recovery for grasping moving objects under execution latency.",
+      "peek": "Investigating how short-horizon motion prediction, action timing, and closed-loop recovery maintain feasible grasps when object motion and sensing or control delays shift the contact state.",
       "sections": [
         [
-          "Why timing matters",
-          "When an object is moving, a policy is not just picking a pose—it is racing its own latency. An action that looks clean at inference time can arrive late enough that the contact window has already closed."
+          "Motion prediction and action timing",
+          "When grasping a moving object, a policy cannot treat pose estimation as static. Sensing, inference, and control delays separate the observed state from the contact state, narrowing the feasible grasp window and requiring trajectories that anticipate future object motion."
         ],
         [
-          "Questions I am working through",
+          "Research questions",
           [
-            "How short-horizon object motion prediction should couple directly with grasp timing rather than treating pose estimation as static.",
-            "How closed-loop execution can revise a plan mid-reach or recover cleanly after a missed contact.",
-            "What action representations stay reactive under real control and sensing delays."
+            "Motion prediction: coupling short-horizon object motion forecasting with grasp generation rather than conditioning solely on static pose estimates.",
+            "Action timing: accounting for sensing, inference, and actuation delays when deciding when and where to initiate contact.",
+            "Closed-loop recovery: revising trajectories mid-reach and recovering cleanly when contact dynamics or execution timing deviate from the plan."
           ]
-        ],
-        [
-          "Scope",
-          "This is active, unpublished work. I keep internal experiment logs, preliminary numbers, and method details private."
         ]
       ],
       "links": [],
-      "robots": [
-        "aimoga-mornine"
-      ],
-      "caption": "Interactive action-timing sketch."
+      "robots": [],
+      "caption": "Illustrative action-timing sketch."
     },
     {
       "index": "02",
@@ -77,32 +71,31 @@
       "platform": "Teleoperation · VLA policies · Physical robots",
       "stack": ["VLA", "Post-training", "Real-robot eval"],
       "figure": "vla",
-      "summary": "Data collection, vision-language-action policy post-training, and debugging what actually breaks on hardware.",
-      "peek": "Working across the real deployment loop: teleoperation data quality, VLA post-training, physical evaluation, and tracing contact failures back to data or timing.",
+      "summary": "Teleoperation data collection, vision-language-action (VLA) policy post-training, and real-robot evaluation.",
+      "peek": "Connecting teleoperation data workflows, VLA policy post-training, and task-level real-robot evaluation to diagnose how contact dynamics, timing variation, and embodiment constraints affect execution.",
       "sections": [
         [
-          "The deployment loop",
-          "My work at Aimoga Robotics sits across the practical lifecycle of vision-language-action policies—from collecting clean demonstrations to post-training, running physical evaluations, and figuring out why a policy that looks fine offline stumbles on a real table."
+          "Deployment workflow",
+          "At Aimoga Robotics, my work spans the practical workflow of vision-language-action policies, from teleoperation data collection and post-training to task-level evaluation and failure analysis on physical robots."
         ],
         [
-          "Day-to-day focus",
+          "Core responsibilities",
           [
-            "Building and refining teleoperation and robot data-collection workflows.",
-            "Post-training and systematically evaluating VLA policies across tasks.",
-            "Real-robot validation, failure-mode triage, and closing the loop back to data and policy updates."
+            "Developing and refining teleoperation and robot demonstration data-collection workflows.",
+            "Post-training and systematically evaluating VLA policies across manipulation tasks.",
+            "Conducting real-robot validation, failure-mode analysis, and iterative data and policy refinement."
           ]
         ],
         [
-          "What physical hardware teaches",
-          "Watching policies run on real hardware sharpens a simple conviction: matching a demonstration distribution is not the hard part—surviving contact dynamics, timing drift, and embodiment limits is."
+          "Deployment considerations",
+          "Physical evaluation reveals failure modes that offline metrics may not capture. My work connects teleoperation data quality, policy post-training, and task-level evaluation to understand how contact dynamics, timing variation, and embodiment constraints affect execution."
         ]
       ],
       "links": [],
       "robots": [
         "aimoga-mornine"
       ],
-      "caption": "High-level workflow summary.",
-      "note": "Company work is summarized at a high level; internal datasets, model versions, training recipes, code, and benchmarks are omitted."
+      "caption": "VLA training and real-robot evaluation workflow."
     },
     {
       "index": "03",
@@ -117,24 +110,24 @@
       "stack": ["Unitree B2", "ROS 2", "LiDAR / RGB-D"],
       "figure": "human-following",
       "interactive": "lidar",
-      "summary": "Putting onboard human perception and crowd following onto a Unitree B2, alongside constraint-decomposed RL research.",
-      "peek": "Integrated LiDAR + RGB-D human tracking on the Unitree B2 under asynchronous sensor latency; also contributed to the IROS 2026 crowd-navigation paper.",
+      "summary": "Onboard LiDAR and RGB-D human perception, target tracking, and ROS 2 navigation integration on a Unitree B2 quadruped.",
+      "peek": "Integrated onboard LiDAR and RGB-D detection and target tracking into the Unitree B2 ROS 2 navigation stack, examining tracking stability under occlusion and asynchronous sensing delays.",
       "sections": [
         [
-          "The problem on a real quadruped",
-          "Following a person through a crowd means keeping target ID locked across brief occlusions while navigating around nearby pedestrians. I worked on integrating a human-following pipeline onto the Unitree B2 quadruped."
+          "Onboard perception and tracking",
+          "Following a moving person in dynamic environments requires maintaining target identity across brief occlusions while navigating safely around nearby pedestrians. At UC Riverside, I integrated a human perception and tracking pipeline onto a Unitree B2 quadruped."
         ],
         [
           "Integration notes",
           [
-            "Wired LiDAR and RGB-D detection and tracking into the robot's ROS 2 navigation stack.",
-            "Measured how detector choice, asynchronous sensor streams, and inference latency affect tracking stability.",
-            "Worked on bridging simulated pedestrian motion with physical observations on the real robot."
+            "Integrated LiDAR and RGB-D detection and target tracking into the Unitree B2 ROS 2 navigation stack.",
+            "Analyzed how detector selection, asynchronous sensor streams, and inference latency affect tracking stability on hardware.",
+            "Evaluated discrepancies between simulated pedestrian motion and physical observations during real-robot integration."
           ]
         ],
         [
           "Related publication",
-          "I also contributed to our IROS 2026 paper on balancing proximity and safety via constraint decomposition in reinforcement learning. That paper reports its own real-robot experiments, which are distinct from the Unitree B2 integration work described here."
+          "Separately, I co-authored an IROS 2026 paper on constraint decomposition for human following in pedestrian crowds. The paper's study is distinct from the B2 integration work described above."
         ]
       ],
       "links": [
@@ -170,25 +163,25 @@
       "figure": "robot-arm",
       "media_fit": "cover",
       "media_pos": "center 40%",
-      "summary": "VR-driven bimanual teleoperation for a two-wheel differential TIAGo, combining low-latency ROS control, Operational Space CBF safety filtering, and asynchronous VLM intent inference.",
-      "peek": "Client–server ROS/Flask stack mapping Oculus VR inputs to dual 7-DOF TIAGo arms at ~50–60 Hz, paired with JAX/cbfpy Operational Space CBF collision filtering and background LLaVA intent prediction.",
+      "summary": "Oculus VR bimanual teleoperation for a dual-arm, two-wheel differential TIAGo++, combining ROS/Flask client–server control, Operational Space CBF safety filtering, and asynchronous VLM inference.",
+      "peek": "ROS/Flask client–server stack mapping Oculus VR inputs to dual 7-DOF TIAGo++ arms, paired with JAX/cbfpy Operational Space CBF collision filtering and background LLaVA intent inference.",
       "sections": [
         [
           "Overview",
-          "Developed a client–server safe teleoperation system (SaTaMoma-Exp) for UC Riverside's dual-arm, two-wheel differential-drive TIAGo platform. Decoupling onboard ROS execution from remote VR teleoperation, inverse kinematics, and safety filtering keeps control responsive over lab networks."
+          "Developed a client–server safe teleoperation system (SaTaMoma-Exp) for UC Riverside's dual-arm, two-wheel differential-drive TIAGo++ platform. Separating onboard ROS execution from remote VR teleoperation, inverse kinematics, and safety filtering keeps control responsive over lab networks."
         ],
         [
           "System architecture",
           [
-            "Client–server ROS/Flask split: onboard ROS Noetic server exposes arm, gripper, torso, base, and head RGB-D states, with a lightweight get_state_wo_vis endpoint stripping visual payloads from the ~50–60 Hz teleop loop.",
-            "Oculus VR bimanual control: maps VR controller Cartesian deltas and triggers to both 7-DOF arms, grippers, lifting torso, and differential base via local inverse kinematics (TiagoIK).",
-            "Operational Space CBF safety filter: uses JAX and cbfpy with per-link collision spheres parsed from the TIAGo 7-DOF arm URDF to filter target joint commands against 3D spherical obstacles in the torso_lift_link frame, with acceleration bounds and safety latching.",
-            "Asynchronous VLM intent prediction: runs a background thread querying a local LLaVA (llava:7b via Ollama) model over head-camera frames, joint history, base motion, and optional speech context without blocking control."
+            "ROS/Flask client–server split: an onboard ROS Noetic server exposes dual-arm, gripper, torso, base, and head RGB-D states, while a lightweight get_state_wo_vis endpoint omits image payloads from the ~50–60 Hz control loop.",
+            "Oculus VR bimanual control: maps VR controller deltas and triggers to both 7-DOF arms, parallel grippers, lifting torso, and differential base via local inverse kinematics (TiagoIK).",
+            "Operational Space CBF safety filter: parses per-link collision spheres from the 7-DOF arm URDFs in JAX/cbfpy to filter joint commands against 3D obstacles in the torso_lift_link frame with acceleration bounds and safety latching.",
+            "Asynchronous VLM intent inference: queries a local LLaVA (llava:7b via Ollama) model in a background thread over head-camera frames, joint history, and base motion without blocking control."
           ]
         ],
         [
           "Repository",
-          "The public SaTaMoma-Exp repository contains the client and onboard server nodes, Oculus VR teleop policies, TIAGo dual-arm URDF and collision-sphere configurations, OSCBF safety filter modules, and real/simulation entry points."
+          "The public SaTaMoma-Exp repository includes the client and onboard server nodes, Oculus VR teleoperation modules, dual-arm URDF and collision-sphere configs, OSCBF safety filters, and real/simulation entry points."
         ]
       ],
       "links": [
@@ -200,7 +193,7 @@
       "robots": [
         "pal-tiago"
       ],
-      "caption": "With UC Riverside's dual-arm TIAGo platform and Oculus VR teleoperation setup."
+      "caption": "With UC Riverside's dual-arm TIAGo++ platform and Oculus VR teleoperation setup."
     },
     {
       "index": "05",
@@ -209,36 +202,31 @@
       "category": "Research",
       "filters": "research",
       "period": "2025",
-      "affiliation": "Academic research",
+      "affiliation": "UC Riverside",
       "role": "System design & implementation",
       "platform": "CARLA · AirSim · BEV perception",
       "stack": ["CARLA", "AirSim", "BEV perception"],
       "figure": "skybridge",
-      "summary": "Aerial-ground cooperative perception: tracking line-of-sight visibility under occlusion and sharing what actually helps.",
-      "peek": "Coupled CARLA and AirSim to compute per-agent LiDAR visibility under occlusion and test selective UAV-to-vehicle feature sharing.",
+      "summary": "Aerial–ground cooperative perception studying visibility-aware feature sharing and complementary information exchange under occlusion.",
+      "peek": "Coupled CARLA and AirSim to generate LiDAR-based visibility annotations, integrate BEV perception and tracking modules, and evaluate communication-aware feature selection between UAVs and ground vehicles.",
       "sections": [
         [
           "Motivation",
-          "Ground vehicles lose sight behind trucks and corners; an overhead drone sees the intersection clearly, yet bandwidth is finite. SkyBridge studies how to represent what each agent can actually observe and transmit only the complementary pieces."
+          "Ground vehicles frequently experience severe occlusion behind larger vehicles and urban structures, whereas an aerial agent has a clearer top-down view under strict communication budgets. SkyBridge investigates visibility-aware feature sharing so agents transmit complementary information rather than redundant observations."
         ],
         [
-          "What I built",
+          "My contributions",
           [
-            "Set up a coupled CARLA–AirSim simulation workflow linking ground vehicles and an aerial agent across varied traffic scenarios.",
-            "Computed LiDAR-derived occupancy and line-of-sight visibility masks in a shared world frame.",
-            "Integrated BEV detection, tracking, and motion modules into the cooperative perception pipeline.",
-            "Explored risk-aware message selection under communication budgets."
+            "CARLA–AirSim simulation integration: built a synchronized multi-agent simulation workflow coupling ground vehicles in CARLA with an aerial agent in AirSim across urban traffic scenarios.",
+            "LiDAR-based visibility annotation: computed LiDAR-derived occupancy and per-agent line-of-sight visibility masks in a shared world frame.",
+            "BEV perception and tracking pipeline integration: integrated upstream BEV detection, tracking, and motion modules (including BEVFormer, UniAD, and OpenMMLab components) into an end-to-end cooperative perception pipeline.",
+            "Communication-aware feature selection: evaluated visibility- and risk-aware message selection strategies to prioritize complementary features under bandwidth constraints."
           ]
-        ],
-        [
-          "Status",
-          "The pipeline tied simulation, visibility annotation, and cooperative BEV perception together in one reproducible workflow. Unpublished evaluation metrics and private code remain offline."
         ]
       ],
       "links": [],
       "robots": [],
-      "caption": "Aerial–ground cooperative perception pipeline.",
-      "note": "Builds on upstream CARLA, AirSim, BEVFormer, UniAD, and OpenMMLab components; those upstream frameworks are not claimed as original contributions."
+      "caption": "Aerial–ground cooperative perception pipeline."
     },
     {
       "index": "06",
@@ -252,28 +240,28 @@
       "platform": "ROS 2 · C++ · MoveIt 2 · CAN",
       "stack": ["ROS 2", "MoveIt 2", "C++ / CAN"],
       "figure": "robomaster",
-      "summary": "Two years building perception, CAN hardware interfaces, and collision-aware manipulation for competition robots.",
-      "peek": "Full-stack competition robotics: MoveIt 2 planning scenes, camera pose estimation, CAN motor interfaces, and a camera-based suction-offset proposal.",
+      "summary": "Perception, CAN hardware interfaces, and collision-aware MoveIt 2 manipulation software for a competition engineering robot.",
+      "peek": "Competition robotics software spanning ROS 2 pose estimation, C++ CAN hardware interfaces, MoveIt 2 attached-object planning scenes, and a visual suction-offset proposal.",
       "sections": [
         [
-          "Full-stack competition robotics",
-          "Two seasons with Jilin University's RoboMaster team taught me that software bugs and mechanical tolerances are the same problem. Clearance, actuator limits, CAN timing, and camera noise all meet in one 30-second match."
+          "System overview",
+          "Across two seasons with Jilin University's RoboMaster team, I developed perception, hardware-interface, and motion-planning software for the engineering robot, integrating ROS 2 planning pipelines with tight mechanical clearances, actuator limits, and real-time CAN motor control."
         ],
         [
           "A manipulation case",
-          "Our suction end effector rarely hit a competition cube dead-center. Adding mechanical alignment guides would have bloated the arm's envelope, and exposed rangefinders did not survive impacts well. I proposed estimating the relative offset with a compact wrist camera and updating the attached object in the MoveIt planning scene so collision checks match physical reality."
+          "During cube pickup, the suction end effector frequently grasped competition cubes off-center, shifting the attached object's pose relative to the tool frame and invalidating static collision checks inside the exchange station. Because mechanical alignment guides would enlarge the arm envelope and exposed rangefinders were prone to impact damage, I implemented attached-object planning scenes in MoveIt 2 for collision-aware insertion and proposed estimating the relative grasp offset online with a compact wrist camera to update the attached-object transform dynamically."
         ],
         [
-          "Other engineering work",
+          "Core engineering work",
           [
-            "Built ROS 2 camera perception nodes for geometric pose estimation and exchange-station alignment.",
-            "Wrote C++ hardware interfaces covering CAN bus communication, remote-control input, and motor state feedback.",
-            "Maintained URDF robot descriptions, MoveIt 2 planning configs, and launch pipelines for the engineering robot."
+            "Developed ROS 2 camera perception nodes for geometric cube pose estimation and exchange-station alignment.",
+            "Implemented C++ hardware interfaces for CAN bus motor control, remote-control input, and joint state feedback.",
+            "Maintained URDF robot models, MoveIt 2 collision-aware planning configurations, and system launch pipelines."
           ]
         ],
         [
-          "Repos & caveats",
-          "The linked public GitHub archives hold our historical URDF models, MoveIt planning-scene code, ROS bag metadata, hardware interfaces, and perception packages. The attached-object planning workflow is implemented in code; the online visual offset correction itself is framed here as a design proposal rather than a measured deployed result."
+          "Technical implementation",
+          "The public GitHub repositories archive the robot URDF descriptions, MoveIt 2 attached-object planning-scene pipeline, C++ CAN hardware interfaces, and ROS 2 perception packages. While the attached-object MoveIt 2 planning workflow is implemented in code, the online wrist-camera offset correction remains a design proposal rather than an experimentally validated system."
         ]
       ],
       "links": [
@@ -312,20 +300,20 @@
       "peek": "Matches asynchronous video and LiDAR timestamps within configurable tolerances, exports aligned frames, and converts raw LiDAR binaries to ROS 2 MCAP.",
       "sections": [
         [
-          "Why I wrote it",
-          "Every multi-sensor field test leaves behind folders of video frames and raw LiDAR packets with slightly drifting clocks. I pulled the routine alignment, playback, and export scripts into one clean command-line toolkit."
+          "Problem & scope",
+          "Multi-sensor data collection often produces asynchronous video streams and raw LiDAR packets with clock drift. This command-line toolkit consolidates timestamp alignment, visualization, and ROS 2 bag export into a reproducible workflow."
         ],
         [
-          "What it does",
+          "Capabilities",
           [
-            "Matches video frames to nearest LiDAR scans within a user-defined millisecond tolerance.",
-            "Exports synchronized frame pairs, MP4 clips, and alignment metadata for quick inspection.",
-            "Plays back point clouds in ROS 2 / Open3D and converts raw LiDAR binary dumps into MCAP bags."
+            "Aligns video frames to nearest LiDAR scans within a configurable millisecond tolerance.",
+            "Exports synchronized frame pairs, MP4 preview clips, and alignment metadata for dataset inspection.",
+            "Supports point-cloud playback in ROS 2 and Open3D, and converts raw LiDAR binary dumps into MCAP bags."
           ]
         ],
         [
           "Timestamp tolerance",
-          "Tightening or loosening the matching window trades alignment precision against dropped frames on asynchronous 30 Hz video and irregular LiDAR scans."
+          "Adjusting the matching window trades temporal alignment precision against frame drop rate across asynchronous video and irregular LiDAR scan intervals."
         ]
       ],
       "links": [
@@ -350,9 +338,9 @@
       "figure": "robot-arm",
       "media_fit": "cover",
       "media_pos": "center top",
-      "summary": "Full-size commercial humanoid robot where I work on VLA data loops, post-training, and real-robot evaluation.",
+      "summary": "Full-size humanoid platform used in my work at Aimoga Robotics on teleoperation data workflows, VLA post-training, and physical evaluation.",
       "platform": "Bipedal humanoid · Dexterous hands",
-      "role": "Robot learning & deployment",
+      "role": "VLA training & physical evaluation",
       "hw": {
         "type": "Humanoid",
         "drive": "Bipedal · 40+ DoF",
@@ -374,15 +362,14 @@
           [
             "Maintaining consistent teleoperation and demonstration collection workflows.",
             "Evaluating learned policies on physical hardware and isolating execution failure modes.",
-            "Studying how motion prediction and closed-loop timing keep manipulation reliable."
+            "Studying how contact dynamics and execution timing affect real-robot reliability."
           ]
         ]
       ],
       "projects": [
-        "vla",
-        "dynamic-manipulation"
+        "vla"
       ],
-      "caption": "Official product photo · AiMOGA Robotics. Internal benchmarks, recipes, and non-public systems are omitted."
+      "caption": "Official product photo · AiMOGA Robotics."
     },
     {
       "index": "R-02",
@@ -395,9 +382,9 @@
       "figure": "robot-b2",
       "media_fit": "cover",
       "media_pos": "center center",
-      "summary": "Industrial quadruped used for onboard human perception, crowd tracking, and ROS 2 deployment.",
+      "summary": "Industrial quadruped platform where I integrated onboard LiDAR and RGB-D human perception and tracking into ROS 2 navigation.",
       "platform": "Legged mobile robot · ROS 2",
-      "role": "Perception & deployment",
+      "role": "Real-robot perception integration",
       "hw": {
         "type": "Quadruped",
         "drive": "12-DoF Legged",
@@ -437,11 +424,11 @@
       "period": "2025",
       "affiliation": "UC Riverside",
       "figure": "robot-arm",
-      "media_fit": "cover",
-      "media_pos": "center 40%",
-      "summary": "Two-wheel differential-drive dual-arm TIAGo platform used for safe VR bimanual teleoperation at UC Riverside.",
+      "media_fit": "contain",
+      "media_pos": "center center",
+      "summary": "Dual-arm, two-wheel differential-drive TIAGo++ platform where I developed and integrated a safe VR bimanual teleoperation system at UC Riverside.",
       "platform": "Two-wheel differential base · Dual 7-DOF arms · ROS",
-      "role": "Safe teleoperation & ROS systems",
+      "role": "Safe teleoperation development & integration",
       "hw": {
         "type": "Mobile Manip.",
         "drive": "2-Wheel Diff · Dual Arm",
@@ -456,7 +443,7 @@
       "sections": [
         [
           "In practice",
-          "During my research at UC Riverside, I built a client–server safe bimanual teleoperation stack (SaTaMoma-Exp) for the two-wheel differential-drive TIAGo platform, pairing Oculus VR control with local IK, Operational Space Control Barrier Function (OSCBF) collision filtering, and background VLM intent prediction."
+          "During my research at UC Riverside, I built and integrated a client–server safe bimanual teleoperation stack (SaTaMoma-Exp) for the two-wheel differential-drive TIAGo++ platform, pairing Oculus VR control with local IK, Operational Space Control Barrier Function (OSCBF) collision filtering, and background VLM intent inference."
         ],
         [
           "Focus areas",
@@ -473,7 +460,7 @@
       "lab_photo": {
         "src": "assets/media/tiago-teleop.jpg",
         "pos": "center 40%",
-        "caption": "With UC Riverside's dual-arm TIAGo platform and Oculus VR teleoperation setup."
+        "caption": "With UC Riverside's dual-arm TIAGo++ platform and Oculus VR teleoperation setup."
       },
       "caption": "Official product photo · PAL Robotics (two-wheel differential base)."
     },
@@ -488,9 +475,9 @@
       "figure": "robot-arm",
       "media_fit": "contain",
       "media_pos": "center center",
-      "summary": "Compact mecanum-wheel ROS 2 mobile platform used for rapid navigation and perception prototyping.",
+      "summary": "Compact mecanum-wheel mobile platform used at UC Riverside for ROS 2 perception and navigation prototyping and testing.",
       "platform": "Mecanum chassis · ROS 2 · LiDAR",
-      "role": "Prototyping & testing",
+      "role": "Platform testing & ROS 2 prototyping",
       "hw": {
         "type": "Mobile Base",
         "drive": "4-Wheel Mecanum",
@@ -505,7 +492,7 @@
       "sections": [
         [
           "In practice",
-          "I used the Yahboom ROSMASTER X3 at UC Riverside as a lightweight mobile testbed for iterating on ROS 2 perception, SLAM, and navigation nodes before moving onto heavier hardware."
+          "I used the Yahboom ROSMASTER X3 at UC Riverside as a lightweight mobile testbed for iterating on ROS 2 perception, SLAM, and navigation nodes before deploying onto heavier hardware."
         ],
         [
           "Focus areas",
@@ -522,7 +509,7 @@
     {
       "index": "R-05",
       "slug": "robomaster-engineer",
-      "title": "Custom Mobile Manipulator (RM)",
+      "title": "Custom Mobile Manipulator (RoboMaster)",
       "category": "Mobile manipulator",
       "filters": "mobile manipulation",
       "period": "2023–2025",
@@ -530,9 +517,9 @@
       "figure": "robot-rm",
       "media_fit": "cover",
       "media_pos": "center center",
-      "summary": "Custom competition mobile manipulator with suction end effector, MoveIt 2 planning, and CAN control.",
+      "summary": "Competition mobile manipulator developed with Jilin University's RoboMaster team, featuring a custom suction arm, MoveIt 2 planning, and CAN control.",
       "platform": "Custom arm · MoveIt 2 · ROS 2 · CAN",
-      "role": "Software & systems integration",
+      "role": "Software development & hardware integration",
       "hw": {
         "type": "Mobile Manip.",
         "drive": "Omni + Arm",
@@ -547,7 +534,7 @@
       "sections": [
         [
           "In practice",
-          "Our RoboMaster competition robot paired an omnidirectional chassis with a multi-DOF arm and a suction end effector built to pick and place heavy cubes under match pressure."
+          "Our RoboMaster competition robot paired an omnidirectional chassis with a multi-DOF arm and a suction end effector built to pick and place heavy cubes under match constraints."
         ],
         [
           "Focus areas",
@@ -561,7 +548,7 @@
       "projects": [
         "robomaster"
       ],
-      "caption": "Custom RoboMaster engineering arm gripping a competition cube via suction end effector."
+      "caption": "Custom RoboMaster engineering robot grasping a competition cube via its suction end effector."
     }
   ],
   "papers": [

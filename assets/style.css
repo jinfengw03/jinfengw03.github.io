@@ -592,9 +592,10 @@ button:hover .arrow {
 
 .vp-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 10px;
   padding: 9px 12px;
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--rule);
@@ -2669,6 +2670,12 @@ button:hover .arrow {
   .sketch-canvas,
   .sketch-controls {
     padding: 12px;
+  }
+  .vp-badge {
+    font-size: 9px;
+  }
+  .vp-telemetry {
+    white-space: normal;
   }
 }
 

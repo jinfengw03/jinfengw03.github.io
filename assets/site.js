@@ -889,7 +889,7 @@
         btn.addEventListener('click', () => {
           mode = btn.dataset.vpMode === 'lidar' ? 'lidar' : 'ik';
           modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          if (sysEl) sysEl.textContent = mode === 'ik' ? 'SYS // 6-DOF PNP' : 'SYS // LIDAR-3D';
+          if (sysEl) sysEl.textContent = mode === 'ik' ? 'SIM // 6-DOF PNP' : 'SIM // 3D LIDAR';
           trail.length = 0;
           if (mode === 'lidar' && ptCount < 3000) castScanBatch(3200, 0);
           if (reducedMotionQuery.matches) drawFrame(performance.now());
@@ -1636,7 +1636,7 @@
             };
             const gripLbl = carrying ? 'HOLD' : 'OPEN';
             const scoreStr = String(pnpScore).padStart(2, '0');
-            telEl.textContent = `J0:${fmtD(q0)} J1:${fmtD(q1)} J2:${fmtD(q2)} J3:${fmtD(q3)} · ${gripLbl} · PNP ${scoreStr}`;
+            telEl.textContent = `IK J0:${fmtD(q0)} J1:${fmtD(q1)} J2:${fmtD(q2)} J3:${fmtD(q3)} · ${gripLbl} · ${scoreStr}`;
           }
         } else {
           // LIDAR-3D Mode: Dense Organic 3,400-pt Non-Repetitive Rosette Point Cloud
@@ -1788,10 +1788,7 @@
           }
 
           if (telEl) {
-            const minS = minRangeSmooth.toFixed(2);
-            const yawD = Math.round(((camYaw * 180 / Math.PI) % 360 + 360) % 360);
-            const pitD = Math.round(camPitch * 180 / Math.PI);
-            telEl.textContent = `PTS ${ptCount} · MIN ${minS} m · ORB ${yawD}°/${pitD}°`;
+            telEl.textContent = 'Synthetic ray-cast scene · non-measured';
           }
         }
       }
