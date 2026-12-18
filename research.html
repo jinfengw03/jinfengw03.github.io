@@ -1,0 +1,82 @@
+<!doctype html><html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Research interests in dynamic manipulation, robot learning, and perception."><title>Research | Jinfeng Wang</title><script src="assets/theme.js"></script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"><link rel="stylesheet" href="assets/style.css"><noscript><style>@media(max-width:680px){.nav{display:flex}.nav-toggle,.theme-button,.shortcut-trigger{display:none}}.filterbar,.copy-btn,.work-peek-btn,.sketch-controls,.hero-viewport{display:none}</style></noscript></head><body><div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell wrap"><div class="brand-wrap"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 0.5v2M8 13.5v2M0.5 8h2M13.5 8h2" stroke="currentColor" stroke-width="1.3"/><rect x="6.6" y="6.6" width="2.8" height="2.8" fill="var(--accent)"/></svg></span><a href="index.html" data-route="home" class="brand">Jinfeng Wang</a></div><nav id="navigation" class="nav" aria-label="Main navigation"><a href="projects/index.html" data-route="projects">Work</a><a href="robots/index.html" data-route="robots">Robots</a><a href="publications.html" data-route="publications">Papers</a><a href="about.html" data-route="about">About</a><span class="nav-indicator" aria-hidden="true"></span></nav><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="header-tools"><a href="https://github.com/jinfengw03" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub profile" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5.2v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.1 12.1 0 0 0-6.2 0C6.2 2.9 5.1 3.2 5.1 3.2A4.4 4.4 0 0 0 5 6.5a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A3.1 3.1 0 0 0 8.4 18v3.5"/></svg></a><button class="theme-button" aria-label="Switch to dark theme" aria-pressed="false" type="button" title="Toggle theme (T)"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A8.8 8.8 0 0 1 10 3.2 8.8 8.8 0 1 0 20.8 14Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button class="shortcut-trigger" aria-label="Keyboard shortcuts" type="button" title="Keyboard shortcuts (?)">?</button></div></div></header><aside class="vernier-scale" aria-hidden="true"><span class="vernier-tick is-major"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick is-major"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick is-major"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick is-major"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick"></span><span class="vernier-tick is-major"></span><div class="vernier-needle"><span class="vernier-readout">00</span><span class="vernier-bar"></span></div></aside><main id="main" tabindex="-1" class="page-main wrap "><div class="page-header-band"><span class="section-code">Research notes</span><h1>Research</h1><p>How perception, learned policies, and timing constraints come together when a robot touches the physical world.</p></div>
+<div class="detail-layout" style="margin-top:34px">
+  <div class="article-body">
+    <section id="manipulation">
+      <h2>Manipulation in dynamic scenes</h2>
+      <p>A robot working with moving objects has to decide both what grasp to attempt and when to commit. Under sensing and actuator delays, an action that is feasible at inference time can miss by the time the arm reaches the workspace.</p>
+      <p>I am interested in coupling short-horizon object motion prediction with closed-loop replanning and recovery when contact goes wrong.</p>
+      
+<section class="lab-sketch" data-timing-demo>
+  <div class="sketch-head">
+    <h3>Action timing under latency</h3>
+  </div>
+  <div class="sketch-canvas">
+    <svg viewBox="0 0 600 210" role="img" aria-label="Interactive action-timing sketch showing how inference latency affects reaching a moving object">
+      <line x1="60" y1="145" x2="540" y2="145" stroke="var(--rule-strong)" stroke-width="1.5"/>
+      <rect data-window-zone x="306" y="114" width="68" height="46" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="340" y="106" text-anchor="middle" class="sketch-svg-label">Grasp window</text>
+      <circle cx="300" cy="30" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+      <text x="314" y="34" class="sketch-svg-label">Arm base</text>
+      <path data-arm-line d="M300 30 L318 82 L340 132" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle data-arm-tip cx="340" cy="134" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+      <line data-lead-span x1="250" y1="175" x2="310" y2="175" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <g data-ghost-marker transform="translate(250 0)">
+        <rect x="-11" y="133" width="22" height="22" rx="2" fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <text x="0" y="192" text-anchor="middle" class="sketch-svg-label">Sensed pose</text>
+      </g>
+      <g data-obj-marker transform="translate(310 0)">
+        <rect x="-11" y="133" width="22" height="22" rx="2" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.8"/>
+        <text x="0" y="176" text-anchor="middle" class="sketch-svg-strong">Object</text>
+      </g>
+    </svg>
+  </div>
+  <div class="sketch-controls">
+    <div class="sketch-control-row">
+      <div class="sketch-slider-group">
+        <label for="timing-speed">Object speed</label>
+        <input id="timing-speed" type="range" data-speed min="0.20" max="1.20" step="0.05" value="0.55">
+        <output data-speed-out for="timing-speed">0.55 m/s</output>
+      </div>
+      <div class="sketch-slider-group">
+        <label for="timing-latency">Pipeline latency</label>
+        <input id="timing-latency" type="range" data-latency min="40" max="260" step="10" value="120">
+        <output data-latency-out for="timing-latency">120 ms</output>
+      </div>
+      <button class="sketch-btn" type="button" data-play-toggle>Pause</button>
+    </div>
+    <div class="sketch-readout" data-timing-readout aria-live="polite">Feasible contact window</div>
+  </div>
+  <p class="sketch-note">Illustrative timing geometry, not recorded trajectory logs.</p>
+</section>
+      <div class="inline-links"><a href="projects/dynamic-manipulation.html" data-route="project/dynamic-manipulation">Dynamic manipulation notes <span class="arrow" aria-hidden="true">→</span></a></div>
+    </section>
+    <section id="learning">
+      <h2>Learning from physical deployment</h2>
+      <p>Offline demonstration loss only tells half the story. My industry work spans teleoperation data collection, post-training vision-language-action policies, and diagnosing physical failures—where slight contact shifts or latency drift break policies that look clean in replay.</p>
+      <div class="inline-links"><a href="projects/vla.html" data-route="project/vla">VLA training &amp; deployment <span class="arrow" aria-hidden="true">→</span></a></div>
+    </section>
+    <section id="perception">
+      <h2>Perception under latency &amp; occlusion</h2>
+      <p>Partial observability and asynchronous sensors change which trajectories stay safe. My earlier work explored these constraints through onboard human following on a Unitree B2, multi-constraint RL for crowd navigation, and aerial-ground cooperative perception.</p>
+      <div class="inline-links">
+        <a href="projects/human-following.html" data-route="project/human-following">Quadruped following</a>
+        <a href="projects/skybridge.html" data-route="project/skybridge">SkyBridge</a>
+        <a href="publications.html" data-route="publications">Related papers</a>
+      </div>
+    </section>
+  </div>
+  <aside class="article-aside">
+    <div class="aside-block">
+      <h3 class="aside-title">On this page</h3>
+      <ul class="aside-list" data-toc-list>
+        <li><a href="#manipulation">Dynamic manipulation</a></li>
+        <li><a href="#learning">Physical deployment</a></li>
+        <li><a href="#perception">Perception &amp; safety</a></li>
+      </ul>
+    </div>
+    <div class="aside-block">
+      <h3 class="aside-title">Explore</h3>
+      <p><a href="projects/index.html" data-route="projects">Work index</a> · <a href="publications.html" data-route="publications">Papers</a></p>
+    </div>
+  </aside>
+</div></main><footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Jinfeng Wang</p><div class="footer-links"><a href="research.html" data-route="research">Research</a><a href="projects/index.html" data-route="projects">Work</a><a href="robots/index.html" data-route="robots">Robots</a><a href="publications.html" data-route="publications">Papers</a><a href="about.html" data-route="about">About</a><a href="https://github.com/jinfengw03" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer><div class="kbd-dialog" role="dialog" aria-modal="true" aria-labelledby="kbd-title" aria-hidden="true"><div class="kbd-panel"><div class="kbd-panel-head"><h2 id="kbd-title">Keyboard shortcuts</h2><button class="kbd-close" type="button" aria-label="Close shortcuts">Esc</button></div><div class="kbd-list"><div class="kbd-item"><span>Jump to Home / Work / Robots / Papers / About</span><span><kbd>1</kbd> – <kbd>5</kbd></span></div><div class="kbd-item"><span>Toggle light &amp; dark theme</span><kbd>T</kbd></div><div class="kbd-item"><span>Focus search on Work page</span><kbd>/</kbd></div><div class="kbd-item"><span>Open or close this sheet</span><kbd>?</kbd></div></div></div></div><script src="assets/site.js"></script></body></html>
