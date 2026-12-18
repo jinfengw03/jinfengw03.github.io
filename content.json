@@ -34,7 +34,7 @@
       "filters": "research learning",
       "period": "2026–present",
       "affiliation": "",
-      "role": "Research focus",
+      "role": "",
       "platform": "Robot learning · Motion prediction · Closed-loop control",
       "stack": ["Motion prediction", "Action timing", "Closed-loop recovery"],
       "figure": "dynamic",

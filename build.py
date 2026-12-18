@@ -607,17 +607,17 @@ papers_band = f'''
 </section>'''
 
 log_items = [
-    ('Sep 2026', 'Joined Aimoga Robotics as a Robotics Algorithm Engineer focusing on VLA post-training and real-robot evaluation.'),
-    ('2026', 'Co-authored CoRL 2026 (CoopUQ) and IROS 2026 (Navigating the Proximity-Safety Balance).'),
-    ('2025', 'Research Assistant at UC Riverside on Unitree B2 human following, TIAGo++ safe bimanual teleoperation, and aerial–ground cooperative perception.'),
-    ('2023–2025', 'Developed perception, MoveIt 2 planning, and CAN control software for the Jilin University RoboMaster team.'),
+    ('Sep 2026', 'Joined Aimoga Robotics as a Robotics Algorithm Engineer, working on VLA post-training and real-robot evaluation.'),
+    ('2026', 'Co-authored papers at CoRL and IROS.'),
+    ('2025', 'Research Assistant at UC Riverside, working on quadruped perception, bimanual teleoperation, and aerial–ground cooperative perception.'),
+    ('2023–2025', "Developed perception, motion-planning, and CAN-control software for Jilin University's RoboMaster engineering robot."),
 ]
 log_rows = ''.join(f'<div class="log-row"><span class="log-date">{e(d)}</span><p>{e(txt)}</p></div>' for d, txt in log_items)
 log_band = f'''
 <section class="band">
   <div class="rail-label">
-    <span class="section-code">05 / Log</span>
-    <h2 class="rail-heading">Milestones</h2>
+    <span class="section-code">05 / Timeline</span>
+    <h2 class="rail-heading">Selected milestones</h2>
   </div>
   <div class="rail-content">
     <div class="log-list">{log_rows}</div>
@@ -806,7 +806,7 @@ about_body = page_header('Profile', 'About') + f'''
     <section>
       <h2>Education</h2>
       <div class="experience-list">
-        <article class="experience-row"><span class="date">Jilin University</span><div><h3>Computer Science &amp; Technology</h3></div></article>
+        <article class="experience-row"><span class="date">2022–2026</span><div><h3>B.S. in Computer Science and Technology</h3><p class="place">Jilin University</p></div></article>
       </div>
     </section>
     <section>
@@ -902,10 +902,9 @@ def detail(item, kind, collection):
     meta = [('Period', item['period'])]
     if item.get('affiliation'):
         meta.append(('Affiliation', item['affiliation']))
-    meta.extend([
-        ('Role', item['role']),
-        ('Stack', item['platform']),
-    ])
+    if item.get('role'):
+        meta.append(('Role', item['role']))
+    meta.append(('Stack', item['platform']))
     meta_html = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in meta)
 
     photo_path = real_media(item['slug'])
