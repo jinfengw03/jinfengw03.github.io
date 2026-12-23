@@ -1,0 +1,1 @@
+try{document.documentElement.classList.remove('no-js');document.documentElement.dataset.theme=localStorage.getItem('jinfeng-portfolio-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(_){document.documentElement.dataset.theme='light'}
