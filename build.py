@@ -656,9 +656,9 @@ papers_band = f'''
 </section>'''
 
 log_items = [
-    ('Sep 2026', 'Joined Aimoga Robotics as a Robotics Algorithm Engineer, working on VLA post-training and real-robot evaluation.'),
+    ('Jul 2026', 'Joined Aimoga Robotics as a Robotics Algorithm Engineer, working on VLA post-training and real-robot evaluation.'),
     ('2026', 'Co-authored papers at CoRL and IROS.'),
-    ('2025', 'Research Assistant at UC Riverside, contributing to quadruped human following, safe bimanual teleoperation, and aerial–ground cooperative perception.'),
+    ('Jun 2025 – Jan 2026', 'Research Assistant at UC Riverside, contributing to quadruped human following, safe bimanual teleoperation, and aerial–ground cooperative perception.'),
     ('2023–2025', "Developed perception, motion-planning, and CAN-control software for Jilin University's RoboMaster engineering robot."),
 ]
 log_rows = ''.join(f'<div class="log-row"><span class="log-date">{e(d)}</span><p>{e(txt)}</p></div>' for d, txt in log_items)
@@ -766,7 +766,7 @@ rf_html = ''.join(
 ucr_links = ' · '.join(a(route, 'robot/' + s, n) for s, n in [('unitree-b2', 'Unitree B2'), ('pal-tiago', 'TIAGo'), ('rosmaster-x3', 'ROSMASTER X3')])
 steps_html = (
     f'<div class="timeline-step"><span class="date">{e(R["robomaster-engineer"]["period"])}</span>{a(route, "robot/robomaster-engineer", R["robomaster-engineer"]["title"])}<p>Jilin University</p></div>'
-    f'<div class="timeline-step"><span class="date">2025</span>{ucr_links}<p>UC Riverside</p></div>'
+    f'<div class="timeline-step"><span class="date">2025–2026</span>{ucr_links}<p>UC Riverside</p></div>'
     f'<div class="timeline-step"><span class="date">{e(R["aimoga-mornine"]["period"])}</span>{a(route, "robot/aimoga-mornine", R["aimoga-mornine"]["title"])}<p>Aimoga Robotics</p></div>'
 )
 robots_body = page_header(
@@ -856,18 +856,18 @@ about_body = page_header('Profile', 'About') + f'''
 <div class="about-layout">
   <div class="article-body">
     <p>My background spans robotics systems engineering and learning-based manipulation. I studied Computer Science and Technology at Jilin University, where two years with the RoboMaster team grounded my work in perception, MoveIt 2 planning, CAN hardware interfaces, and system integration.</p>
-    <p>In 2025, I worked as a research assistant at UC Riverside on quadruped human following, safe VR bimanual teleoperation, and aerial–ground cooperative perception. Since September 2026, I have worked at Aimoga Robotics on teleoperation data workflows, VLA post-training, and real-robot evaluation—work that shapes my current focus on dynamic manipulation and reliable execution under delay and contact uncertainty.</p>
+    <p>From June 2025 to January 2026, I worked as a research assistant at UC Riverside on quadruped human following, safe VR bimanual teleoperation, and aerial–ground cooperative perception. Since July 2026, I have worked at Aimoga Robotics on teleoperation data workflows, VLA post-training, and real-robot evaluation—work that shapes my current focus on dynamic manipulation and reliable execution under delay and contact uncertainty.</p>
     <section style="margin-top:34px">
       <h2>Experience</h2>
       <div class="experience-list">
-        <article class="experience-row"><span class="date">2026–present</span><div><h3>Robotics Algorithm Engineer</h3><p class="place">Aimoga Robotics</p><p>Teleoperation data workflows, VLA policy post-training, and real-robot evaluation.</p></div></article>
-        <article class="experience-row"><span class="date">2025</span><div><h3>Research Assistant</h3><p class="place">University of California, Riverside</p><p>Quadruped human following, safe bimanual VR teleoperation on TIAGo++, and aerial–ground cooperative perception.</p></div></article>
+        <article class="experience-row"><span class="date">Jul 2026 – present</span><div><h3>Robotics Algorithm Engineer</h3><p class="place">Aimoga Robotics</p><p>Teleoperation data workflows, VLA policy post-training, and real-robot evaluation.</p></div></article>
+        <article class="experience-row"><span class="date">Jun 2025 – Jan 2026</span><div><h3>Research Assistant</h3><p class="place">University of California, Riverside</p><p>Quadruped human following, safe bimanual VR teleoperation on TIAGo++, and aerial–ground cooperative perception.</p></div></article>
       </div>
     </section>
     <section>
       <h2>Education</h2>
       <div class="experience-list">
-        <article class="experience-row"><span class="date">2022–2026</span><div><h3>B.S. in Computer Science and Technology</h3><p class="place">Jilin University</p></div></article>
+        <article class="experience-row"><span class="date">Sep 2022 – Jul 2026</span><div><h3>B.S. in Computer Science and Technology</h3><p class="place">Jilin University</p></div></article>
       </div>
     </section>
     <section>

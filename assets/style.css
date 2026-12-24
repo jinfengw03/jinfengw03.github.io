@@ -1502,7 +1502,7 @@ button:hover .arrow {
 
 .log-row {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   gap: 24px;
   padding: 13px 0;
   border-bottom: 1px solid var(--rule);
@@ -2177,7 +2177,7 @@ button:hover .arrow {
 
 .experience-row {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   gap: 20px;
   padding: 20px 0;
   border-bottom: 1px solid var(--rule);

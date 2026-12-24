@@ -203,7 +203,7 @@
       "title": "SkyBridge",
       "category": "Research",
       "filters": "research",
-      "period": "2025",
+      "period": "2025–2026",
       "affiliation": "UC Riverside",
       "role": "System design & implementation",
       "platform": "CARLA · AirSim · BEV perception",
