@@ -35,6 +35,9 @@ NAV = [
 ]
 
 GITHUB = DATA['github']
+SCHOLAR = DATA.get('scholar', '')
+LINKEDIN = DATA.get('linkedin', '')
+EMAIL = DATA.get('email', '')
 NAME = DATA['name']
 PAGES = {}
 
@@ -49,6 +52,31 @@ BRAND_MARK = (
 GITHUB_ICON = (
     '<svg viewBox="0 0 24 24" aria-hidden="true">'
     '<path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5.2v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.1 12.1 0 0 0-6.2 0C6.2 2.9 5.1 3.2 5.1 3.2A4.4 4.4 0 0 0 5 6.5a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A3.1 3.1 0 0 0 8.4 18v3.5"/>'
+    '</svg>'
+)
+SCHOLAR_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M2 10l10-5 10 5-10 5-10-5Z"/>'
+    '<path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>'
+    '<path d="M22 10v5"/>'
+    '</svg>'
+)
+LINKEDIN_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<rect x="3" y="3" width="18" height="18" rx="2.5"/>'
+    '<path d="M8 11v5M8 8.2v.1M12 16v-3a2 2 0 1 1 4 0v3M12 11v5"/>'
+    '</svg>'
+)
+MAIL_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<rect x="3" y="5" width="18" height="14" rx="2"/>'
+    '<path d="m3 7 9 6 9-6"/>'
+    '</svg>'
+)
+CV_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/>'
+    '<path d="M14 3v6h6M8 13h8M8 17h5"/>'
     '</svg>'
 )
 MOON = (
@@ -141,7 +169,9 @@ def head(route, active):
         a(route, t, label, more=('aria-current="page"' if t == active else ''))
         for t, label in NAV
     )
-    gh_link = ext(GITHUB, GITHUB_ICON, 'icon-link', raw=True, more='aria-label="GitHub profile" title="GitHub"')
+    scholar_link = ext(SCHOLAR, SCHOLAR_ICON, 'icon-link', raw=True, more='aria-label="Google Scholar profile" title="Google Scholar"') if SCHOLAR else ''
+    gh_link = ext(GITHUB, GITHUB_ICON, 'icon-link', raw=True, more='aria-label="GitHub profile" title="GitHub"') if GITHUB else ''
+    li_link = ext(LINKEDIN, LINKEDIN_ICON, 'icon-link', raw=True, more='aria-label="LinkedIn profile" title="LinkedIn"') if LINKEDIN else ''
     return (
         '<div class="reading-progress" aria-hidden="true"></div>'
         '<a class="skip-link" href="#main">Skip to content</a>'
@@ -152,7 +182,7 @@ def head(route, active):
         '</div>'
         f'<nav id="navigation" class="nav" aria-label="Main navigation">{nav_links}<span class="nav-indicator" aria-hidden="true"></span></nav>'
         f'<button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" type="button">{MENU}</button>'
-        f'<div class="header-tools">{gh_link}'
+        f'<div class="header-tools">{scholar_link}{gh_link}{li_link}'
         f'<button class="theme-button" aria-label="Switch to dark theme" aria-pressed="false" type="button" title="Toggle theme (T)">{MOON}{SUN}</button>'
         '<button class="shortcut-trigger" aria-label="Keyboard shortcuts" type="button" title="Keyboard shortcuts (?)">?</button>'
         '</div></div></header>'
@@ -160,6 +190,11 @@ def head(route, active):
 
 
 def footer(route):
+    ext_links = ''.join([
+        ext(SCHOLAR, 'Google Scholar') if SCHOLAR else '',
+        ext(GITHUB, 'GitHub') if GITHUB else '',
+        ext(LINKEDIN, 'LinkedIn') if LINKEDIN else '',
+    ])
     return (
         '<footer class="site-footer"><div class="wrap footer-inner">'
         f'<p>© 2026 {e(NAME)}</p>'
@@ -169,7 +204,7 @@ def footer(route):
         f'{a(route, "robots", "Robots")}'
         f'{a(route, "publications", "Papers")}'
         f'{a(route, "about", "About")}'
-        f'{ext(GITHUB, "GitHub")}'
+        f'{ext_links}'
         '</div>'
         '</div></footer>'
     )
@@ -477,6 +512,21 @@ hero_head = (
     f'<div class="hero-identity">{avatar_html}<div><span class="hero-kicker">Robotics · Computer Science</span><h1 class="hero-name">{e(NAME)}</h1></div></div>'
     if avatar_html else f'<span class="hero-kicker">Robotics · Computer Science</span><h1 class="hero-name">{e(NAME)}</h1>'
 )
+social_items = []
+if EMAIL:
+    social_items.append(f'<a href="mailto:{e(EMAIL)}">{MAIL_ICON}<span>Email</span></a>')
+if SCHOLAR:
+    social_items.append(ext(SCHOLAR, f'{SCHOLAR_ICON}<span>Google Scholar</span>', raw=True))
+if GITHUB:
+    social_items.append(ext(GITHUB, f'{GITHUB_ICON}<span>GitHub</span>', raw=True))
+if LINKEDIN:
+    social_items.append(ext(LINKEDIN, f'{LINKEDIN_ICON}<span>LinkedIn</span>', raw=True))
+if available_file(DATA.get('cv')):
+    social_items.append(
+        f'<a href="{e(asset(route, DATA["cv"]))}" data-download-asset="{e(DATA["cv"])}" download>{CV_ICON}<span>CV</span></a>'
+    )
+social_links_html = f'<div class="social-links">{"".join(social_items)}</div>' if social_items else ''
+
 hero_band = f'''
 <section class="hero-split">
   <div class="hero-copy">
@@ -491,8 +541,8 @@ hero_band = f'''
         {a(route, 'projects', 'Work ' + ARROW, raw=True)}
         {a(route, 'publications', 'Papers &amp; patent', raw=True)}
         {a(route, 'about', 'About')}
-        {ext(GITHUB, 'GitHub ↗')}
       </div>
+      {social_links_html}
     </div>
     <dl class="status-strip">
       <div class="status-cell"><dt>Now</dt><dd>Robotics Algorithm Eng. · Aimoga</dd></div>
@@ -755,7 +805,10 @@ pubs_body = page_header(
     <span class="section-code">Conference</span>
     <h2 class="rail-heading">Papers</h2>
     <p class="rail-note">* Equal contribution.</p>
-    <a class="rail-link" href="{e(asset(route, 'assets/publications.bib'))}" data-download-asset="assets/publications.bib" download>Download .bib {ARROW}</a>
+    <div class="rail-links">
+      <a class="rail-link" href="{e(asset(route, 'assets/publications.bib'))}" data-download-asset="assets/publications.bib" download>Download .bib {ARROW}</a>
+      {ext(SCHOLAR, 'Google Scholar ↗', 'rail-link') if SCHOLAR else ''}
+    </div>
   </div>
   <div class="rail-content">
     <div class="pub-list">{''.join(paper_row_html(route, p) for p in PAPERS)}</div>
@@ -788,8 +841,17 @@ profile_aside = (
     if has_real_cv
     else '<div class="aside-block"><h3 class="aside-title">Profile</h3><p><a href="#" onclick="window.print();return false">Print profile</a></p></div>'
 )
-email_html = f'<a href="mailto:{e(DATA["email"])}">{e(DATA["email"])}</a><br>' if DATA.get('email') else ''
-links_title = 'Contact' if DATA.get('email') else 'Links'
+contact_items = []
+if EMAIL:
+    contact_items.append(f'<li><a href="mailto:{e(EMAIL)}">{MAIL_ICON}<span>{e(EMAIL)}</span></a></li>')
+if SCHOLAR:
+    contact_items.append(f'<li>{ext(SCHOLAR, f"{SCHOLAR_ICON}<span>Google Scholar ↗</span>", raw=True)}</li>')
+if GITHUB:
+    contact_items.append(f'<li>{ext(GITHUB, f"{GITHUB_ICON}<span>GitHub ↗</span>", raw=True)}</li>')
+if LINKEDIN:
+    contact_items.append(f'<li>{ext(LINKEDIN, f"{LINKEDIN_ICON}<span>LinkedIn ↗</span>", raw=True)}</li>')
+contact_list_html = f'<ul class="contact-list">{"".join(contact_items)}</ul>'
+links_title = 'Contact' if EMAIL else 'Links'
 about_body = page_header('Profile', 'About') + f'''
 <div class="about-layout">
   <div class="article-body">
@@ -828,7 +890,7 @@ about_body = page_header('Profile', 'About') + f'''
   </div>
   <aside class="article-aside about-sidebar">
     {about_photo}
-    <div class="aside-block"><h3 class="aside-title">{links_title}</h3><p>{email_html}{ext(GITHUB, 'GitHub ↗')}</p></div>
+    <div class="aside-block"><h3 class="aside-title">{links_title}</h3>{contact_list_html}</div>
     {profile_aside}
     <div class="aside-block"><h3 class="aside-title">Jump to</h3><ul class="aside-list"><li>{a(route, 'projects', 'Work')}</li><li>{a(route, 'robots', 'Robots')}</li><li>{a(route, 'publications', 'Papers')}</li></ul></div>
   </aside>

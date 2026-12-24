@@ -543,6 +543,76 @@ main[tabindex="-1"]:focus {
   gap: 6px;
 }
 
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  transition: color 160ms var(--ease-sharp);
+}
+
+.social-links a:hover {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.social-links svg,
+.contact-list svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.contact-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  word-break: break-word;
+  transition: color 160ms var(--ease-sharp);
+}
+
+.contact-list a:hover {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.rail-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.rail-links .rail-link {
+  margin-top: 0;
+}
+
 .arrow {
   display: inline-block;
   transition: transform 200ms var(--ease-sharp);
